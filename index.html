@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Banking Demo</title>
+<link rel="stylesheet" href="style.css">
+
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <h2>MyBank</h2>
+    <div class="menu">
+        <a href="Home.html">Home</a>
+        <a href="car.html">Loans</a>
+        <a href="insurance.html">Insurance</a>
+        <a href="#">Contact</a>
+        <a href="login.html"></a>
+        <a href="todoapp.html">Todu App</a>
+    </div>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+    <h1>Welcome to MyBank</h1>
+</div>
+
+<!-- Services -->
+<div class="services">
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa">
+        <h3>Home Loan</h3>
+        <p>Low interest home loans</p>
+        <a href="Home.html"><button onclick="applyLoan('Home Loan')">Apply Now</button></a>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d">
+        <h3>Car Loan</h3>
+        <p>Drive your dream car</p>
+     <a href="car.html"><button onclick="applyLoan('Car Loan')">Apply Now</button></a>
+    </div>
+
+    <div class="card">
+      <img src="data:image/jpeg;base64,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" alt="">
+        <h3>Insurance</h3>
+        <p>Secure your future</p>
+       <a href="insurance.html"><button onclick="applyLoan('Insurance')">Apply Now</button></a> 
+    </div>
+
+</div>
+
+
+
+<!-- Dashboard -->
+<div id="dashboard">
+    <h2>Welcome User 👋</h2>
+    <p>Account Balance: ₹50,000</p>
+    <button onclick="logout()">Logout</button>
+</div>
+
+   <div class="header">
+
+    <h2 class="logo">MyBank</h2>
+
+    <div class="country-select">
+        <select id="country" onchange="changeCountry()">
+            <option value="">IN India</option>
+            <option value="usa">🇺🇸 USA</option>
+            <option value="uk">🇬🇧 UK</option>
+            <option value="canada">🇨🇦 Canada</option>
+            <option value="australia">🇦🇺 Australia</option>
+        </select>
+    </div>
+
+</div>
+
+  <div class="cards">
+    
+ 
+
+    <div class="card">
+        <h3>📞 Contact Us</h3>
+        <p>91+ 9597786920</p>
+    </div>
+
+    <div class="card">
+        <h3>📍 Locate Us</h3>
+        <p>Find branches and ATMs near you</p>
+    </div>
+
+    <div class="card">
+        <h3>Customer Service</h3>
+        <p>Customer Long term Services</p>
+    </div>
+
+    <div class="card">
+        <h3>Explore</h3>
+        <p>explore the My bank</p>
+    </div>
+</div>
+ 
+ <div class="interest">
+    <h1>Choose your Loan</h1>
+        <h5>interest Rate @ 9.99%</h5>
+        <h2> ₹2,307</h2>
+        <h3>Total interest: ₹5,368</h3>
+        <p>Disclaimar and Terms & conditions Applied</p>
+        <h3>Minumum documentation</h3>
+        <h3>No collateral required</h3>
+       <button id="apply">Aplly Now</button>
+    </div>
+       
+     <div class="provides">
+        <h1>Services</h1>
+     <select id="category">
+        <option>Customer services</option>
+        <option>Contact us </option>
+        <option>Customer care </option>
+        <option> Report unauthoraized transactions</option>
+        <option value=""> Form center</option>
+        <option value="">Customer compalaients</option>
+    </select>
+       <select id="category">
+        <option>My bank group website</option>
+        <option>Contact us </option>
+        <option>Customer care </option>
+        <option> Report unauthoraized transactions</option>
+        <option value=""> Form center</option>
+        <option value="">Customer compalaients</option>
+    </select>
+       <select id="category">
+        <option>Regulatory Information </option>
+        <option>Contact us </option>
+        <option>Customer care </option>
+        <option> Report unauthoraized transactions</option>
+        <option value=""> Form center</option>
+        <option value="">Customer compalaients</option>
+    </select>
+       <select id="category">
+        <option>Explore</option>
+        <option>Contact us </option>
+        <option>Customer care </option>
+        <option> Report unauthoraized transactions</option>
+        <option value=""> Form center</option>
+        <option value="">Customer compalaients</option>
+    </select>
+       <select id="category">
+        <option>Other</option>
+        <option>Contact us </option>
+        <option>Customer care </option>
+        <option> Report unauthoraized transactions</option>
+        <option value=""> Form center</option>
+        <option value="">Customer compalaients</option>
+    </select>
+     <select id="category">
+        <option> Ways to Bank </option>
+        <option>Contact us </option>
+        <option>Customer care </option>
+        <option> Report unauthoraized transactions</option>
+        <option value=""> Form center</option>
+        <option value="">Customer compalaients</option>
+    </select>
+     <select id="category">
+        <option>Investore center</option>
+        <option>Contact us </option>
+        <option>Customer care </option>
+        <option> Report unauthoraized transactions</option>
+        <option value=""> Form center</option>
+        <option value="">Customer compalaients</option>
+    </select>
+     <select id="category">
+        <option>About us</option>
+        <option>Contact us </option>
+        <option>Customer care </option>
+        <option> Report unauthoraized transactions</option>
+        <option value=""> Form center</option>
+        <option value="">Customer compalaients</option>
+    </select>
+     <select id="category">
+        <option>Calculators</option>
+        <option>Contact us </option>
+        <option>Customer care </option>
+        <option> Report unauthoraized transactions</option>
+        <option value=""> Form center</option>
+        <option value="">Customer compalaients</option>
+    </select>
+    </div>
+
+<!-- Ai integration -->
+ <div class="integration">
+ 
+<h2 class="ai">🤖 AI Expense Tracker</h2>
+
+<div class="container">
+
+    <input type="number" id="amount" placeholder="Enter Amount">
+
+    <select id="category">
+        <option>Food</option>
+        <option>Travel</option>
+        <option>Shopping</option>
+        <option>Other</option>
+    </select>
+
+    <button onclick="addExpense()">Add Expense</button>
+
+    <div class="expense-list" id="list"></div>
+
+    <div class="ai-box" id="ai"></div>
+
+</div>
+</div>
+
+<!-- Goal saving tracker -->
+ <div  class="saving">
+    
+<h2>🎯 Goal Saving Tracker</h2>
+
+<div class="Goal">
+
+    <input type="text" id="goalName" placeholder="Goal Name (Bike, Phone...)">
+    <input type="number" id="targetAmount" placeholder="Target Amount ₹">
+
+    <div id="goal"><button onclick="createGoal()">Create Goal</button></div>
+
+    <div id="goals"></div>
+</div>
+</div>
+
+<!-- thank you -->
+ <div class="thankyou">
+  <div class="mahes">
+    <div id="bank"><h1>🏦 My Bank</h1></div>
+
+
+    <p class="highlight">Your Smart Digital Banking Experience</p>
+
+    <div class="summary">
+        💰 Secure Transactions System<br>
+        📊 Smart Expense Tracking<br>
+        🎯 Goal Based Savings Feature<br>
+        🤖 AI-like Financial Analysis<br>
+        🔐 User Friendly Login System<br>
+        📱 Mobile Friendly Design
+    </div>
+
+    <div id="finish"><button onclick="thankYou()">Finish Project</button></div>
+
+    <div class="footer" id="msg"></div>
+
+    <h3>Thankyou</h3>
+
+</div>  
+ </div>
+ 
+
+
+</div>
+</div>
+
+
+
+
+ 
+  <style>
+    
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f4f6f9;
+    user-select: none;
+    scroll-behavior: smooth;
+}
+
+/* Navbar */
+.navbar {
+    background: #d04a02;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.menu a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+/* Hero Section */
+.hero {
+    background: url('https://images.unsplash.com/photo-1605902711622-cfb43c4437d1');
+    height: 100px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    padding: 10px;
+}
+
+.hero h1 {
+   
+    padding: 10px;
+}
+
+/* Services */
+.services {
+    display: flex;
+    justify-content: space-around;
+    margin: 40px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    width: 250px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 10px #ccc;
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+}
+
+/* Login */
+.login {
+    text-align: center;
+    margin: 40px;
+}
+
+input {
+    padding: 10px;
+    margin: 10px;
+    width: 200px;
+}
+
+button {
+    padding: 10px;
+    background: #d04a02;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #a63a01;
+}
+
+/* Dashboard */
+#dashboard {
+    display: none;
+    text-align: center;
+    margin-top: 40px;
+}
+
+/*countyr flag*/
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #d04a02;
+    padding: 15px 20px;
+    color: white;
+    
+}
+
+.logo {
+    margin: 0%;
+}
+
+.country-select select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+.cards{
+    justify-content: space-around;
+    display: flex;
+    margin-top: 40px;
+}
+.interest{
+  background: orangered;
+    padding: 20px;
+    color: aliceblue;
+    width: 450px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 10px #ccc;
+  margin: 60px;
+  margin-left: 30%;
+}
+.bts{
+    background-color: white;
+    color: black;
+}
+.provides{
+background-color: white;
+display: flex;
+flex-direction: column;
+width: 400px;
+height: 500px;
+padding: 20px;
+justify-content: center;
+align-items: center;
+margin: 20px;
+  box-shadow: 0 0 10px #ccc;
+  border-radius: 10px;
+  margin-left: 33%;
+  padding: 10px;
+
+}
+#category{
+    background-color: #ccc;
+    color: black;
+    padding: 10px;
+
+}
+/*ai integration?*/
+  .integration{
+        font-family: Arial;
+        background: #0f172a;
+        height: 300px;
+        color: black;
+        text-align: center;
+        width: 400px;
+        padding: 20px;
+      margin: 20px;
+      margin-left: 33%;
+      border-radius: 10px;
+        
+    }
+    .container {
+        width: 350px;
+        margin: auto;
+        background: #ccc;
+        padding: 20px;
+        border-radius: 10px;
+    }
+    input, select, button {
+        width: 90%;
+        padding: 10px;
+        margin: 5px;
+        border-radius: 5px;
+        border: none;
+        
+    }
+    button {
+        background: orangered;
+        color: white;
+        cursor: pointer;
+    }
+    .expense-list {
+        text-align: left;
+        margin-top: 10px;
+    }
+    .ai-box {
+        background: #334155;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 8px;
+    }
+    .ai{
+        color: white;
+    }
+    #apply{
+        background: #ccc;
+        color: black;
+        width: 200px;
+    }
+    /*goal saving*/
+    .saving{
+     font-family: Arial;
+        background: #22c55e;
+        height: 300px;
+        color: black;
+        text-align: center;
+        width: 400px;
+        padding: 20px;
+      margin: 20px;
+      margin-left: 33%;
+      border-radius: 10px;
+}
+
+.Goal {
+    width: 350px;
+    margin: auto;
+   background-color: bisque;
+   color: black;
+    padding: 30px;
+    
+    border-radius: 10px;
+}
+
+input, button {
+    width: 90%;
+    padding: 10px;
+    margin: 5px;
+    border-radius: 10px;
+    border: none;
+}
+
+ #goal{
+    background: orangered;
+    color: white;
+    cursor: pointer;
+    border-radius: 10px;
+    
+    
+}
+
+.goal-box {
+    background: #334155;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.progress-bar {
+    background: #64748b;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 15px;
+    margin-top: 5px;
+}
+
+.progress {
+    height: 100%;
+    background: #22c55e;
+    width: 0%;
+}
+/* thank you */
+ .thankyou {
+    font-family: Arial;
+    
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.mahes {
+    background: #1e293b;
+    max-width: 400px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.4);
+}
+
+#bank{
+    color: #22c55e;
+}
+
+.summary {
+    text-align: left;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+.highlight {
+    color: #38bdf8;
+}
+
+.footer {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+ #finish{
+    margin-top: 15px;
+    padding: 5px;
+    
+    border: none;
+    border-radius: 10px;
+    background: orangered;
+    color: white;
+    cursor: pointer;
+}
+option{
+    background: cornsilk;
+    color: black;
+}
+
+
+
+  </style>
+
+</body>
+<script src="bank.js">
+    
+
+/* Loan Apply */
+function applyLoan(type) {
+    alert(type + " Application Submitted Successfully!");
+}
+
+/* Login */
+function login() {
+    let user = document.getElementById("user").value;
+    let pass = document.getElementById("pass").value;
+
+    if(user && pass) {
+        alert("Login Successful!");
+        document.getElementById("dashboard").style.display = "block";
+    } else {
+        alert("Enter valid details!");
+    }
+}
+
+/* Logout */
+function logout() {
+    document.getElementById("dashboard").style.display = "none";
+    alert("Logged out!");
+}
+/*ai integration*/
+let expenses = [];
+
+function addExpense() {
+    let amount = document.getElementById("amount").value;
+    let category = document.getElementById("category").value;
+
+    if (amount === "") {
+        alert("Enter amount bro!");
+        return;
+    }
+
+    expenses.push({amount: Number(amount), category});
+
+    displayExpenses();
+    analyzeAI();
+}
+
+function displayExpenses() {
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+
+    expenses.forEach(e => {
+        list.innerHTML += `<p>₹${e.amount} - ${e.category}</p>`;
+    });
+}
+
+function analyzeAI() {
+    let total = 0;
+    let categoryTotal = {};
+
+    expenses.forEach(e => {
+        total += e.amount;
+
+        if (!categoryTotal[e.category]) {
+            categoryTotal[e.category] = 0;
+        }
+        categoryTotal[e.category] += e.amount;
+    });
+
+    let highestCategory = Object.keys(categoryTotal).reduce((a, b) =>
+        categoryTotal[a] > categoryTotal[b] ? a : b
+    );
+
+    let percent = ((categoryTotal[highestCategory] / total) * 100).toFixed(1);
+
+    let aiMessage = `
+        💰 Total Spend: ₹${total} <br>
+        🔥 Highest Spending: ${highestCategory} (${percent}%) <br>
+        ⚠️ Suggestion: Reduce ${highestCategory} expenses!
+    `;
+
+    document.getElementById("ai").innerHTML = aiMessage;
+}
+/*goal saving*/
+let goals = [];
+
+function createGoal() {
+    let name = document.getElementById("goalName").value;
+    let target = document.getElementById("targetAmount").value;
+
+    if (name === "" || target === "") {
+        alert("Fill all details bro!");
+        return;
+    }
+
+    goals.push({
+        name,
+        target: Number(target),
+        saved: 0
+    });
+
+    displayGoals();
+}
+
+function addMoney(index) {
+    let amount = prompt("Enter saving amount:");
+
+    if (amount && !isNaN(amount)) {
+        goals[index].saved += Number(amount);
+        displayGoals();
+    }
+}
+
+function displayGoals() {
+    let container = document.getElementById("goals");
+    container.innerHTML = "";
+
+    goals.forEach((g, index) => {
+
+        let percent = ((g.saved / g.target) * 100).toFixed(1);
+        if (percent > 100) percent = 100;
+
+        let message = "";
+        if (percent < 30) message = "Start saving 💡";
+        else if (percent < 70) message = "Good progress 👍";
+        else message = "Almost there 🔥";
+
+        container.innerHTML += `
+            <div class="goal-box">
+                <h4>${g.name}</h4>
+                <p>₹${g.saved} / ₹${g.target}</p>
+
+                <div class="progress-bar">
+                    <div class="progress" style="width:${percent}%"></div>
+                </div>
+
+                <p>${percent}% - ${message}</p>
+
+                <button onclick="addMoney(${index})">Add Money</button>
+            </div>
+        `;
+    });
+}
+/*thank you*/
+function thankYou() {
+    document.getElementById("msg").innerHTML = `
+        🎉 Thank you for using My Bank Project!<br>
+        🚀 Built with passion for learning web development<br>
+        💡 Keep improving and building more projects bro!
+    `;
+}
+
+ let tasks = [];
+
+  function addTask() {
+    let input = document.getElementById("taskInput");
+
+    if (input.value === "") return;
+
+    tasks.push({
+      text: input.value,
+      done: false
+    });
+
+    input.value = "";
+    render();
+  }
+
+  function toggleTask(index) {
+    tasks[index].done = !tasks[index].done;
+    render();
+  }
+
+  function deleteTask(index) {
+    tasks.splice(index, 1);
+    render();
+  }
+
+  function render() {
+    let list = document.getElementById("taskList");
+    list.innerHTML = "";
+
+    tasks.forEach((task, i) => {
+      let div = document.createElement("div");
+      div.className = "task";
+
+      let span = document.createElement("span");
+      span.innerText = task.text;
+      if (task.done) span.classList.add("done");
+
+      span.onclick = () => toggleTask(i);
+
+      let del = document.createElement("button");
+      del.innerText = "❌";
+      del.onclick = () => deleteTask(i);
+
+      div.appendChild(span);
+      div.appendChild(del);
+
+      list.appendChild(div);
+    });
+  }
+</script>
+
+</html>
